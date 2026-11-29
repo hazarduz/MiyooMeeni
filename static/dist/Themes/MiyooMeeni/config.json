@@ -1,0 +1,39 @@
+{
+    "name": "MiyooMeeni",
+    "author": "MiyooMeeni",
+    "description": "[MiyooMeeni default theme]",
+    "hideIconTitle": false,
+    "batteryPercentage": {
+        "visible": true,
+        "color": "#ECF1F8",
+        "onleft": true
+    },
+    "title": {
+        "font": "/mnt/SDCARD/miyoo/app/BPreplayBold.otf",
+        "size": 26,
+        "color": "#ECF1F8"
+    },
+    "hint": {
+        "font": "/mnt/SDCARD/miyoo/app/BPreplayBold.otf",
+        "size": 40,
+        "color": "#ECF1F8"
+    },
+    "currentpage": {
+        "color": "#FF7057"
+    },
+    "total": {
+        "color": "#7A8CA8"
+    },
+    "grid": {
+        "font": "/mnt/SDCARD/miyoo/app/BPreplayBold.otf",
+        "grid1x4": 25,
+        "grid3x4": 18,
+        "color": "#7A8CA8",
+        "selectedcolor": "#ECF1F8"
+    },
+    "list": {
+        "font": "/mnt/SDCARD/miyoo/app/wqy-microhei.ttc",
+        "size": 25,
+        "color": "#ECF1F8"
+    }
+}

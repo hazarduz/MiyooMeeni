@@ -40,3 +40,7 @@ src/sendUDP/sendUDP
 src/tree/tree
 src/pippi/pippi
 src/cpuclock/cpuclock
+
+# MiyooMeeni: never commit personal RomM settings or sync state
+static/build/App/RomMSync/romm.conf
+static/build/App/RomMSync/.sync_state

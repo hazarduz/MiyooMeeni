@@ -1,25 +1,87 @@
-<p>&nbsp;</p>
+# MiyooMeeni
 
-# <img alt="Onion" src="https://user-images.githubusercontent.com/44569252/179510333-40793fbc-f2a3-4269-8ab9-569b191d423f.png" width="196px">
+Custom firmware for the **Miyoo Mini / Mini+**, built on
+[Onion OS](https://github.com/OnionUI/Onion).
 
-*An enhanced operating system for your Miyoo Mini and Mini+, featuring fine-tuned emulation with 100+ built-in emulators, auto-save and resume, a wealth of customization options, and much more. Performant, reliable, and straightforward retro gaming right in your pocket.*
+MiyooMeeni keeps everything Onion does (RetroArch and standalone emulators,
+GameSwitcher, Tweaks, Package Manager, play activity, Wi-Fi tools) and adds:
 
-<p>&nbsp;</p>
+| Feature | Where | What it does |
+|---|---|---|
+| **MiyooMeeni theme** | `Themes/MiyooMeeni` | New default theme (navy / coral / mint), drawn from code in `tools/theme/generate_theme.py` |
+| **RomM Sync** | Apps > RomM Sync | Two-way save sync with your [RomM](https://github.com/rommapp/romm) server, plus browsing and downloading games from it |
+| **Game Downloader** | Apps > Game Downloader | Runs downloader plugins (`*.sh`) dropped into `App/GameDownloader/scripts/` |
 
-<p align="center">
-<a href="https://onionui.github.io/docs"><img alt="Getting Started" src="https://user-images.githubusercontent.com/44569252/190487908-0fb16c8e-5ff5-4ee2-921a-0a9427f26587.png"></a>
-<a href="https://onionui.github.io/docs/features"><img alt="Features" src="https://user-images.githubusercontent.com/44569252/190487893-7a4a2287-462a-4d91-a4fc-ace80580653a.png"></a>
-<a href="https://onionui.github.io/docs/faq"><img alt="FAQ" src="https://user-images.githubusercontent.com/44569252/190487922-3d6b8df9-da26-47e8-b397-e4104156ede6.png"></a>
-</p>
+Like Onion, it runs entirely from the SD card. The internal flash is not
+modified, so removing the card returns the device to stock.
 
-<p align="center">
-<a href="https://github.com/OnionUI/Themes/blob/main/README.md"><img alt="Getting Started" src="https://user-images.githubusercontent.com/44569252/226488035-e321e466-87c3-431f-bc81-52eb6a33c225.png"></a>
-<a href="https://onionui.github.io/docs/ports"><img alt="Features" src="https://user-images.githubusercontent.com/44569252/228782816-cd9c479f-4c46-46ba-abd5-42158d19de7b.png"></a>
-</p>
+## Installing
 
+1. Format a microSD card as **FAT32**.
+2. Extract the `MiyooMeeni-v*.zip` release onto the card root.
+3. Put the card in the device and power on. The installer runs once.
 
-<p>&nbsp;</p>
+## RomM Sync
 
-<p align="center"><a href="https://onionui.github.io/docs/features"><img src="https://user-images.githubusercontent.com/44569252/226488511-297034e2-bb69-4f87-bd18-2ae6ff1e7300.gif"></a></p>
+1. On your computer, copy `App/RomMSync/romm.conf.example` to
+   `App/RomMSync/romm.conf` and fill in `ROMM_URL` and either `ROMM_TOKEN`
+   or `ROMM_USER` / `ROMM_PASS`.
+2. On the device, turn on Wi-Fi and open **Apps > RomM Sync**.
+3. Use **Test connection** first, then **Sync saves**.
 
-<p align="right"><sub><i>Icons by <a href="https://icons8.com" target="_blank">Icons8</a></i></sub></p>
+How it matches things up:
+
+* Each `Roms/<FOLDER>` is linked to a RomM platform through
+  `.tmp_update/script/miyoomeeni/platforms.map` (e.g. `GBA` -> `gba`,
+  `FC` -> `nes`, `MD` -> `genesis`).
+* A game is matched by file name: `Roms/GBA/Metroid.gba` matches the RomM
+  game whose file is `Metroid.gba`.
+* Saves are RetroArch `.srm`/`.sav` files in
+  `Saves/CurrentProfile/saves/<core>/`. The newer copy wins; the overwritten
+  local file is kept as `<name>.rommbak`.
+* Auto save states can be synced too (`ROMM_SYNC_STATES=1`).
+
+It can also run from a terminal or another script:
+
+```sh
+sh /mnt/SDCARD/App/RomMSync/romm.sh sync          # all systems
+sh /mnt/SDCARD/App/RomMSync/romm.sh push GBA GB   # upload only, two systems
+```
+
+The device clock decides which save is newer, so turn on network time in
+Tweaks (the Mini+ keeps time with its RTC).
+
+## Game Downloader plugins
+
+Drop a `.sh` file into `App/GameDownloader/scripts/` and it appears in the
+menu. Plugins get shared helpers for menus, downloads, extraction and ROM
+folder lookup. See [`static/build/App/GameDownloader/README.md`](static/build/App/GameDownloader/README.md).
+
+## Building
+
+Builds use the Onion toolchain container:
+
+```sh
+git submodule update --init --recursive
+docker run --rm -v "$PWD":/root/workspace -w /root/workspace \
+    aemiii91/miyoomini-toolchain:latest \
+    bash -c "source /root/.bashrc && make release"
+# -> release/MiyooMeeni-v<version>.zip
+```
+
+To restyle the theme, edit the palette at the top of
+`tools/theme/generate_theme.py` and run `python3 tools/theme/generate_theme.py`
+(needs Pillow).
+
+## Updates
+
+The built-in updater (Apps > Onion OTA update) checks this repository's
+GitHub releases for a `MiyooMeeni-v*.zip` asset. It only works if the
+repository (or its releases) is public.
+
+## Credits and license
+
+MiyooMeeni is a derivative of **Onion OS** by the Onion team and
+contributors, licensed under the **GNU GPL v3** (see `LICENSE`). The
+original Onion README is kept in [`README.onion.md`](README.onion.md).
+Bundled emulators, cores and tools keep their own licenses.
