@@ -1,0 +1,6 @@
+{
+"label":"RomM Sync",
+"icon":"icon.png",
+"launch":"launch.sh",
+"description":"Sync saves and download games from your RomM server"
+}

@@ -1,0 +1,57 @@
+# MiyooMeeni platform map
+# ROMS_FOLDER|romm_slugs (comma separated, first is preferred)|retroarch_save_dir
+# ROMS_FOLDER     = folder name under /mnt/SDCARD/Roms
+# romm_slugs      = RomM platform slugs (matched against both `slug` and `fs_slug`)
+# save_dir        = folder under Saves/CurrentProfile/{saves,states} used by the default core
+GB|gb|Gambatte
+GBC|gbc|Gambatte
+GBA|gba|gpSP
+SGB|sgb,gb|mGBA
+FC|nes,famicom|FCEUmm
+FDS|fds|FCEUmm
+SFC|snes,sfam|Beetle Supafaust
+SATELLAVIEW|satellaview|Snes9x
+SUFAMI|sufami-turbo|Snes9x
+VB|virtualboy|Beetle VB
+POKE|pokemon-mini|PokeMini
+GW|g-and-w|GW
+MD|genesis,megadrive,genesis-slash-megadrive|PicoDrive
+MS|sms,master-system|PicoDrive
+GG|gamegear,game-gear|PicoDrive
+SEGACD|segacd,sega-cd|PicoDrive
+THIRTYTWOX|sega32,sega-32x|PicoDrive
+SEGASGONE|sg1000|Gearsystem
+PS|psx,ps|PCSX-ReARMed
+PCE|tg16,pc-engine,turbografx16--1|Beetle PCE Fast
+PCECD|turbografx-cd,pc-engine-cd|Beetle PCE Fast
+SGFX|supergrafx|Beetle SuperGrafx
+NGP|neo-geo-pocket-color,neo-geo-pocket,ngpc,ngp|Beetle NeoPop
+WS|wonderswan-color,wonderswan,wsc,ws|Beetle WonderSwan
+LYNX|lynx|Handy
+ATARI|atari2600|Stella 2014
+FIFTYTWOHUNDRED|atari5200|a5200
+SEVENTYEIGHTHUNDRED|atari7800|ProSystem
+COLECO|colecovision|blueMSX
+MSX|msx,msx2|blueMSX
+INTELLIVISION|intellivision|FreeIntv
+VECTREX|vectrex|vecx
+ODYSSEY|odyssey-2|O2EM
+VIDEOPAC|videopac-g7400|O2EM
+FAIRCHILD|fairchild-channel-f|FreeChaF
+MEGADUCK|mega-duck-slash-cougar-boy,megaduck|SameDuck
+SUPERVISION|supervision|Potator
+CPC|acpc,cpc|CrocoDS
+COMMODORE|c64|VICE x64
+VIC20|vic-20|VICE xvic
+AMIGA|amiga|PUAE 2021
+ZXS|zxs,zx-spectrum|Fuse
+DOS|dos|DOSBox-pure
+ARCADE|arcade,mame|MAME 2003-Plus
+CPS1|cps1|FB Alpha 2012 CPS-1
+CPS2|cps2|FB Alpha 2012 CPS-2
+CPS3|cps3|FB Alpha 2012 CPS-3
+NEOGEO|neogeoaes,neogeomvs,neo-geo|FB Alpha 2012 Neo Geo
+NEOCD|neo-geo-cd|NeoCD
+PICO|pico,pico-8|FAKE-08
+TIC|tic-80|TIC-80
+NDS|nds|

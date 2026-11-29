@@ -1,0 +1,6 @@
+{
+"label":"Game Downloader",
+"icon":"icon.png",
+"launch":"launch.sh",
+"description":"Run downloader scripts to fetch games"
+}

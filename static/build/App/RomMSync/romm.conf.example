@@ -1,0 +1,19 @@
+# RomM Sync settings
+# Copy this file to romm.conf (same folder) and edit it on your computer.
+
+# Address of your RomM server, including http:// or https:// and the port.
+ROMM_URL="http://192.168.1.50:8080"
+
+# Log in with EITHER an API token (RomM > profile > Client API tokens)...
+ROMM_TOKEN=""
+
+# ...OR your RomM username and password.
+ROMM_USER=""
+ROMM_PASS=""
+
+# 1 = also sync RetroArch auto save states (*.state.auto). States are
+# core-version specific, so only enable this if all devices use the same core.
+ROMM_SYNC_STATES=0
+
+# 1 = keep a copy of a local save as <name>.rommbak before it is overwritten.
+ROMM_KEEP_BACKUPS=1

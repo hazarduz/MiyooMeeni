@@ -1,0 +1,23 @@
+#!/bin/sh
+# name: Example downloader
+# network: required
+#
+# Rename this file to example.sh to see it in the Game Downloader menu.
+# It shows the helpers your own downloader script can use.
+
+mm_header "Example downloader"
+echo "ROMs folder:  $MM_ROMS_DIR"
+echo "Free space:   $(mm_free_mb) MB"
+echo
+
+system=$(mm_menu "Pick a system" "A: select  B: cancel" "gba" "snes" "nes")
+[ -z "$system" ] && exit 0
+
+dest=$(mm_rom_dir "$system")      # e.g. /mnt/SDCARD/Roms/GBA
+echo "Games for '$system' go to: $dest"
+
+# Download a file (shows a progress bar, resumes nothing, fails cleanly):
+#   mm_download "https://example.com/game.zip" "$MM_TMP_DIR/game.zip" || exit 1
+#   mm_extract "$MM_TMP_DIR/game.zip" "$dest"
+#   rm -f "$MM_TMP_DIR/game.zip"
+exit 0
