@@ -4,7 +4,7 @@ Credits: Schmurtz - Onion Team
 
 Usage instructions
 ==================
-All these scripts use relative path and can be launched directly from your Onion SD card. 
+All these scripts use relative path and can be launched directly from your SD card. 
 To run it quickly open the folder of the script, type "powershell" and press Enter in the Explorer address bar.
 In the Powershell windows type ".\Name-Of-the-desired-script.ps1" and enter.
 
@@ -14,7 +14,7 @@ mng_to_png
 ==========
 
 # This script use a modified version of advmng.exe from AdvanceMame which allows to extract only the first PNG from MNG files (new -X option). 
-# Useful to create your thumbnails in Onion in addition to the previews of AdvanceMenu. A script is included to create .png files from all your .mng quicly.
+# Useful to create your thumbnails in MiyooMeeni in addition to the previews of AdvanceMenu. A script is included to create .png files from all your .mng quicly.
 # Execute this script to generate png files from existing mng in SDCARD/Roms/ADVMAME/Imgs_Generated.
 # To avoid involuntary override, you'll have to copy manually the generated png in SDCARD/Roms/ADVMAME/Imgs.
 
@@ -33,7 +33,7 @@ xml_to_lst_(info_files)
 # xml files are used for standard AdvanceMame emulator declaration in AdvanceMENU config file.
 # But on the Miyoo Mini AdvanceMame is declared as standard emulator and requires a converted .xml file to .lst file.
 # 2 binaries and scripts (for Windows and the Miyoo Mini) and scripts samples are provided, 
-" the updated xml and lst are already provided for the AdvanceMenu preconfigured in Onion.
+" the updated xml and lst are already provided for the AdvanceMenu preconfigured in MiyooMeeni.
 
 move_incompatible_Roms
 ======================

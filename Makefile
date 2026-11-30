@@ -54,14 +54,14 @@ include ./src/common/commands.mk
 
 ###########################################################
 
-.PHONY: all version core apps external release clean deepclean git-clean with-toolchain patch lib test
+.PHONY: all version core apps external release clean deepclean git-clean with-toolchain lib test
 
 all: dist
 
 version: # used by workflow
 	@echo $(VERSION)
 print-version:
-	@echo Onion v$(VERSION)
+	@echo MiyooMeeni v$(VERSION)
 	@echo RetroArch sub-v$(RA_SUBVERSION)
 
 $(CACHE)/.setup:
@@ -114,7 +114,7 @@ build: core apps external
 
 core: $(CACHE)/.setup
 	@$(ECHO) $(PRINT_RECIPE)
-# Build Onion binaries
+# Build MiyooMeeni binaries
 	@cd $(SRC_DIR)/bootScreen && BUILD_DIR=$(BIN_DIR) make
 	@cd $(SRC_DIR)/chargingState && BUILD_DIR=$(BIN_DIR) make
 	@cd $(SRC_DIR)/gameSwitcher && BUILD_DIR=$(BIN_DIR) make
@@ -212,8 +212,8 @@ dist: build
 	@mkdir -p $(DIST_DIR)/RetroArch
 	@mv $(BUILD_DIR)/retroarch.pak $(DIST_DIR)/RetroArch/
 	@echo $(RA_SUBVERSION) > $(DIST_DIR)/RetroArch/ra_package_version.txt
-# Package Onion core
-	@echo -n "Packaging Onion..."
+# Package MiyooMeeni core
+	@echo -n "Packaging MiyooMeeni..."
 	@cd $(BUILD_DIR) && 7z a -mtm=off $(DIST_DIR)/miyoo/app/.tmp_update/onion.pak . -x!RetroArch -bsp1 -bso0
 	@echo " DONE"
 	@$(ECHO) $(PRINT_DONE)
@@ -262,9 +262,6 @@ toolchain: $(CACHE)/.docker
 
 with-toolchain: $(CACHE)/.docker
 	docker run --rm -v "$(ROOT_DIR)":/root/workspace $(TOOLCHAIN) /bin/bash -c "source /root/.bashrc; make $(CMD)"
-
-patch:
-	@chmod a+x $(ROOT_DIR)/.github/create_patch.sh && $(ROOT_DIR)/.github/create_patch.sh
 
 external-libs:
 	@cd $(ROOT_DIR)/include/SDL && make clean && make

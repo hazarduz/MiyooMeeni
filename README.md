@@ -1,10 +1,8 @@
 # MiyooMeeni
 
-Custom firmware for the **Miyoo Mini / Mini+**, built on
-[Onion OS](https://github.com/OnionUI/Onion).
-
-MiyooMeeni keeps everything Onion does (RetroArch and standalone emulators,
-GameSwitcher, Tweaks, Package Manager, play activity, Wi-Fi tools) and adds:
+Custom firmware for the **Miyoo Mini / Mini+**: RetroArch and standalone
+emulators, GameSwitcher, Tweaks, Package Manager, play activity and Wi-Fi
+tools, plus:
 
 | Feature | Where | What it does |
 |---|---|---|
@@ -12,7 +10,7 @@ GameSwitcher, Tweaks, Package Manager, play activity, Wi-Fi tools) and adds:
 | **RomM Sync** | Apps > RomM Sync | Two-way save sync with your [RomM](https://github.com/rommapp/romm) server, plus browsing and downloading games from it |
 | **Game Downloader** | Apps > Game Downloader | Runs downloader plugins (`*.sh`) dropped into `App/GameDownloader/scripts/` |
 
-Like Onion, it runs entirely from the SD card. The internal flash is not
+It runs entirely from the SD card. The internal flash is not
 modified, so removing the card returns the device to stock.
 
 ## Installing
@@ -59,7 +57,7 @@ folder lookup. See [`static/build/App/GameDownloader/README.md`](static/build/Ap
 
 ## Building
 
-Builds use the Onion toolchain container:
+Builds use the Miyoo Mini toolchain container:
 
 ```sh
 git submodule update --init --recursive
@@ -73,15 +71,23 @@ To restyle the theme, edit the palette at the top of
 `tools/theme/generate_theme.py` and run `python3 tools/theme/generate_theme.py`
 (needs Pillow).
 
+## Default network login
+
+FTP, Samba and the web file manager use **meeni / meeni**. The Wi-Fi hotspot
+is `MiyooMeeni-AP` with password `miyoomeeni`.
+
+To redraw the system artwork (boot screen, installer, Quick Guide) after
+changing the palette, run `python3 tools/theme/generate_branding.py`.
+
 ## Updates
 
-The built-in updater (Apps > Onion OTA update) checks this repository's
+The built-in updater (Apps > MiyooMeeni OTA update) checks this repository's
 GitHub releases for a `MiyooMeeni-v*.zip` asset. It only works if the
 repository (or its releases) is public.
 
 ## Credits and license
 
 MiyooMeeni is a derivative of **Onion OS** by the Onion team and
-contributors, licensed under the **GNU GPL v3** (see `LICENSE`). The
-original Onion README is kept in [`README.onion.md`](README.onion.md).
-Bundled emulators, cores and tools keep their own licenses.
+contributors (https://github.com/OnionUI/Onion), licensed under the
+**GNU GPL v3** (see `LICENSE`). Bundled emulators, cores, tools and music
+keep their own licenses and credits.

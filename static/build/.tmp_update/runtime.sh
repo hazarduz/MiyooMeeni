@@ -69,12 +69,13 @@ main() {
     cd $sysdir
     bootScreen "Boot"
 
-    # Set filebrowser branding to "Onion" and apply custom theme
-    if [ -f "$sysdir/config/filebrowser/first.run" ]; then
-        $sysdir/bin/filebrowser config set --branding.name "Onion" -d $sysdir/config/filebrowser/filebrowser.db
+    # Set filebrowser branding to "MiyooMeeni" and apply custom theme
+    if [ -f "$sysdir/config/filebrowser/first.run" ] || [ ! -f "$sysdir/config/filebrowser/.branded" ]; then
+        $sysdir/bin/filebrowser config set --branding.name "MiyooMeeni" -d $sysdir/config/filebrowser/filebrowser.db
         $sysdir/bin/filebrowser config set --branding.files "$sysdir/config/filebrowser/theme" -d $sysdir/config/filebrowser/filebrowser.db
 
-        rm "$sysdir/config/filebrowser/first.run"
+        rm -f "$sysdir/config/filebrowser/first.run"
+        touch "$sysdir/config/filebrowser/.branded"
     fi
 
     # Start networking (Checks networking, checks timezone)

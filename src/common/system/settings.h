@@ -92,7 +92,7 @@ static settings_s __default_settings = (settings_s){
     .fontsize = 24,
     .audiofix = 1,
     .wifi_on = 0,
-    // Onion settings
+    // System settings
     .bgm_mute = false,
     .show_recents = false,
     .show_expert = false,

@@ -83,7 +83,7 @@ main() {
 
 prompt_update() {
     # Prompt for update or fresh install
-    prompt -r -m "Welcome to the Onion installer!\nPlease choose an action:" \
+    prompt -r -m "Welcome to the MiyooMeeni installer!\nPlease choose an action:" \
         "Update (keep settings)" \
         "Reinstall (reset settings)" \
         "Update OS/RetroArch only"
@@ -147,7 +147,7 @@ check_device_model() {
 }
 
 check_install_ra() {
-    # An existing version of Onion's RetroArch exist
+    # An existing version of MiyooMeeni's RetroArch exists
     if [ -f $RA_VERSION_FILE ] && [ -f $RA_PACKAGE_VERSION_FILE ]; then
         local current_ra_version=$(cat $RA_VERSION_FILE)
         local package_ra_version=$(cat $RA_PACKAGE_VERSION_FILE)
@@ -174,7 +174,7 @@ get_install_stats() {
 
     echo "STATS"
     echo "Install RA check:" $install_ra
-    echo "Onion total:" $total_core
+    echo "MiyooMeeni total:" $total_core
     echo "RetroArch total:" $total_ra
 }
 
@@ -263,11 +263,11 @@ run_installation() {
 
     if [ $install_ra -eq 1 ]; then
         verify_file
-        install_core "1/2: $verb Onion..."
+        install_core "1/2: $verb MiyooMeeni..."
         install_retroarch "2/2: $verb RetroArch..."
     else
         verify_file
-        install_core "1/1: $verb Onion..."
+        install_core "1/1: $verb MiyooMeeni..."
         echo "Skipped installing RetroArch"
         rm -f $RA_PACKAGE_FILE
         rm -f $RA_PACKAGE_VERSION_FILE
@@ -322,7 +322,7 @@ run_installation() {
 
         # Show quick guide
         if [ $reset_configs -eq 1 ]; then
-            cd /mnt/SDCARD/App/Onion_Manual/
+            cd /mnt/SDCARD/App/Manual/
             ./launch.sh
         fi
 
@@ -379,7 +379,7 @@ run_installation() {
 }
 
 install_core() {
-    echo ":: Install Onion"
+    echo ":: Install MiyooMeeni"
     msg="$1"
 
     if [ ! -f "$CORE_PACKAGE_FILE" ]; then
@@ -396,7 +396,7 @@ install_core() {
     # Remove old lang files
     rm -rf /mnt/SDCARD/miyoo/app/lang_backup 2> /dev/null
 
-    # Onion core installation / update.
+    # MiyooMeeni core installation / update.
     cd /
     unzip_progress "$CORE_PACKAGE_FILE" "$msg" /mnt/SDCARD
 

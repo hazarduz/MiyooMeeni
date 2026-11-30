@@ -6,7 +6,7 @@
 xml2info < advmame_miyoo.xml > advmame.lst
 
 
-#   Alternative way to create lst file on Onion : 
+#   Alternative way to create lst file on the device : 
 #   --------------------------------------------
 
 # sysdir=/mnt/SDCARD/.tmp_update

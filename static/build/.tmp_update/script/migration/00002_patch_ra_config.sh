@@ -23,7 +23,7 @@ notification_show_remap_load = "false"
 notification_show_screenshot = "false"
 notification_show_set_initial_disk = "false"
 rgui_menu_color_theme = "0"
-rgui_menu_theme_preset = ":/.retroarch/assets/rgui/Onion.cfg"
+rgui_menu_theme_preset = ":/.retroarch/assets/rgui/MiyooMeeni.cfg"
 savestate_thumbnail_enable = "true"
 settings_show_achievements = "true"
 EOM

@@ -505,8 +505,8 @@ void menu_ftp(void *pt)
                                      .disabled = !network_state.ftp,
                                      .value = (int)network_state.auth_ftp,
                                      .action = network_setFtpAuthState},
-                                 "Username: onion\n"
-                                 "Password: onion\n"
+                                 "Username: meeni\n"
+                                 "Password: meeni\n"
                                  " \n"
                                  "We're using a new auth system. User defined\n"
                                  "passwords will come in a future update.");
@@ -550,8 +550,8 @@ void menu_ssh(void *pt)
                                      .disabled = !network_state.ssh,
                                      .value = (int)network_state.auth_ssh,
                                      .action = network_setSshAuthState},
-                                 "Username: onion\n"
-                                 "Password: onion\n"
+                                 "Username: meeni\n"
+                                 "Password: meeni\n"
                                  " \n"
                                  "We're using a new auth system. User defined\n"
                                  "passwords will come in a future update.");
@@ -659,8 +659,8 @@ void menu_network(void *_)
                                  "integrated sharing of files and directories\n"
                                  "between your Miyoo Mini Plus and your PC.\n"
                                  " \n"
-                                 "Username: onion\n"
-                                 "Password: onion\n");
+                                 "Username: meeni\n"
+                                 "Password: meeni\n");
         list_addItemWithInfoNote(&_menu_network,
                                  (ListItem){
                                      .label = "HTTP: Web-based file sync...",
@@ -674,7 +674,7 @@ void menu_network(void *_)
                                  "files through a web browser on your phone,\n"
                                  "PC or tablet.\n"
                                  " \n"
-                                 "Think of it as a website hosted by Onion,\n"
+                                 "Think of it as a website hosted by MiyooMeeni,\n"
                                  "simply enter the IP address in your browser.");
         list_addItemWithInfoNote(&_menu_network,
                                  (ListItem){
@@ -699,7 +699,7 @@ void menu_network(void *_)
                                      .value = (int)network_state.ftp,
                                      .action = menu_ftp},
                                  "FTP provides a method of transferring files\n"
-                                 "between Onion and a PC, phone, or tablet.\n"
+                                 "between MiyooMeeni and a PC, phone, or tablet.\n"
                                  "You'll need an FTP client installed on the\n"
                                  "other device.");
         list_addItemWithInfoNote(&_menu_network,

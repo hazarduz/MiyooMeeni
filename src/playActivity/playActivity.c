@@ -11,7 +11,7 @@ void printUsage()
            "       playActivity resume           -> Resume the last rom as a new play activity\n"
            "       playActivity stop [rom_path]  -> Stop the counter for this rom\n"
            "       playActivity stop_all         -> Stop the counter for all roms\n"
-           "       playActivity migrate          -> Migrate the old database (prior to Onion 4.2.0) to SQLite\n"
+           "       playActivity migrate          -> Migrate the old database (pre-SQLite format) to SQLite\n"
            "       playActivity fix_paths        -> Change all absolute paths to relative paths\n");
 }
 

@@ -73,8 +73,8 @@ connect_to_host() {
 
 	# net_setup=$(
 	# 	$WPACLI -i wlan0 <<-EOF
-	# 		set_network $new_id ssid "MiyooMini+APOnionOS"
-	# 		set_network $new_id psk "onionos+"
+	# 		set_network $new_id ssid "MiyooMeeni-AP"
+	# 		set_network $new_id psk "miyoomeeni"
 	# 		disable_network all
 	# 		select_network $new_id
 	# 		enable_network $new_id

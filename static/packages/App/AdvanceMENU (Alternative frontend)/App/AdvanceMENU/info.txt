@@ -1,4 +1,4 @@
-This is a port of AdvanceMAME/MESS emulators and AdvanceMENU frontend for Onion / Miyoo Mini.
+This is a port of AdvanceMAME/MESS emulators and AdvanceMENU frontend for MiyooMeeni / Miyoo Mini.
 
 Official documentation:
 https://www.advancemame.it/doc
@@ -32,7 +32,7 @@ AdvanceMESS is based on MESS 0.106 and it also requires a romset aligned to that
 Some recommendations about the right romset are given on this page: https://www.advancemame.it/download
 
 
-:: About Onion configuration
+:: About MiyooMeeni configuration
    =========================
 
 Initially ported by Trngaje and updated by Schmurtz from Onion Team, AdvanceMAME is a standalone emulator which offers better performances than Libretro MAME 2003 Plus on the Miyoo Mini.
@@ -148,7 +148,7 @@ Configuration of emulator (AdvanceMAME & AdvanceMESS) can be done directly with 
 	  - useful to remove roms without preview from your AdvanceMENU or to find which roms still have to be scraped
 	- convert mp4 video files into mng files usable in AdvanceMENU
 	  - can be useful to create missing animated previews
-	- create your thumbnails in Onion in addition to the previews of AdvanceMENU
+	- create your thumbnails in MiyooMeeni in addition to the previews of AdvanceMENU
 	  - it creates .png files from all the existing .mng files
 	- convert MAME rom info files for advance menu
 	  - it converts xml to lst

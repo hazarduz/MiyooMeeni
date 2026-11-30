@@ -107,8 +107,8 @@ int main(int argc, char *argv[])
     SDL_Surface *surface_version = TTF_RenderUTF8_Blended(font_small, version_str, fg_color);
     SDL_Rect rect_version = {10, 10};
 
-    Uint32 progress_bg = SDL_MapRGB(video->format, 29, 30, 37);
-    Uint32 progress_color = SDL_MapRGB(video->format, 114, 71, 194);
+    Uint32 progress_bg = SDL_MapRGB(video->format, 14, 22, 38);
+    Uint32 progress_color = SDL_MapRGB(video->format, 255, 112, 87);
     Uint32 failed_color = SDL_MapRGB(video->format, 194, 71, 71);
 
     SDL_Rect rectMessage = {10, 414};

@@ -5,7 +5,7 @@ changelog:
         - enhancement
     - title: Fixes
       labels:
-        - bug in onion
+        - bug
     - title: Localization
       labels:
         - localization

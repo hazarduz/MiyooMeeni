@@ -1,0 +1,6 @@
+{
+	"label": "MiyooMeeni OTA update",
+	"icon": "/mnt/SDCARD/Icons/Default/app/pacman.png",
+	"launch": "launch.sh",
+	"description": "Update MiyooMeeni over the internet"
+}
