@@ -5,6 +5,11 @@ on:
     tags:
       - v*
 
+# Publishing a release needs write access; new repositories give the
+# workflow token read-only access by default.
+permissions:
+  contents: write
+
 jobs:
   tagged-release:
     name: Tagged release
